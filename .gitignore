@@ -75,6 +75,8 @@ venv/
 
 # Cloudflare
 .wrangler/
+.open-next/
+.dev.vars
 
 # Supabase
 supabase/.branches

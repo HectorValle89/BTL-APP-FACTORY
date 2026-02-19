@@ -8,3 +8,8 @@ const nextConfig: NextConfig = {
 }
 
 export default nextConfig
+
+// Cloudflare Workers dev integration
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+initOpenNextCloudflareForDev();
+
