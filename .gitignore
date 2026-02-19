@@ -79,3 +79,7 @@ venv/
 # Supabase
 supabase/.branches
 supabase/.temp
+
+# Excel temp files
+~$*.xlsx
+~$*.xls
