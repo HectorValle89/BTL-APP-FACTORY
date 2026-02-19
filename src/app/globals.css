@@ -1,0 +1,80 @@
+/* Google Fonts - Inter + Outfit */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   DESIGN SYSTEM: BTL - PREMIUM SAAS
+   Aesthetic: Design Mate (3D Clay + Glass)
+   Headings: Outfit | Body: Inter
+   ============================================ */
+
+:root {
+  --color-brand-blue: #3B82F6;
+  --color-brand-purple: #8B5CF6;
+  --color-brand-cyan: #22D3EE;
+  
+  --color-surface-950: #020617;
+  --color-surface-900: #0F172A;
+  --color-surface-800: #1E293B;
+  
+  --shadow-clay: inset 0 4px 8px 0 rgba(255, 255, 255, 0.1), 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-950 text-slate-100;
+    background-image: 
+      radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 100% 100%, rgba(139, 92, 246, 0.15) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', system-ui, sans-serif;
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .clay-card {
+    @apply bg-slate-900/50 backdrop-blur-xl border border-slate-800/50 rounded-clay-lg;
+    box-shadow: var(--shadow-clay);
+  }
+
+  .glass-nav {
+    @apply bg-slate-950/70 backdrop-blur-2xl border-b border-slate-800/50 sticky top-0 z-50;
+  }
+
+  .btn-premium {
+    @apply px-8 py-4 rounded-clay-full font-bold transition-all duration-300 transform hover:scale-105 active:scale-95 flex items-center justify-center gap-2;
+    background: linear-gradient(135deg, var(--color-brand-blue) 0%, var(--color-brand-purple) 100%);
+    box-shadow: 0 10px 20px -5px rgba(59, 130, 246, 0.4);
+  }
+
+  .btn-premium:hover {
+    box-shadow: 0 15px 30px -5px rgba(139, 92, 246, 0.6);
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+  }
+  
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    @apply fixed inset-0 pointer-events-none;
+  }
+}
